@@ -1,0 +1,1008 @@
+Html
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>JWT Authentication System</title>
+
+
+    <!-- ==================================================
+         CSS
+    ================================================== -->
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+        }
+
+
+        /* ================= LOGIN ================= */
+
+        .container {
+
+            width: 400px;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.2);
+        }
+
+
+        .icon {
+
+            text-align: center;
+
+            font-size: 50px;
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            margin: 10px 0;
+
+            color: #333;
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #777;
+
+            margin-bottom: 25px;
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-bottom: 18px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+        }
+
+
+        button {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #667eea;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        button:hover {
+
+            opacity: 0.9;
+        }
+
+
+        .message {
+
+            text-align: center;
+
+            margin-top: 15px;
+
+            font-weight: bold;
+        }
+
+
+        .error {
+
+            color: #e74c3c;
+        }
+
+
+        .success {
+
+            color: #27ae60;
+        }
+
+
+        /* ================= DASHBOARD ================= */
+
+        #dashboard {
+
+            display: none;
+
+            width: 700px;
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.2);
+        }
+
+
+        .top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .top h1 {
+
+            margin: 0;
+        }
+
+
+        .logout {
+
+            width: auto;
+
+            padding: 10px 20px;
+
+            background: #e74c3c;
+        }
+
+
+        .welcome {
+
+            background: #f1f3ff;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .welcome h2 {
+
+            margin-bottom: 8px;
+        }
+
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .card {
+
+            background: #f5f5f5;
+
+            padding: 20px;
+
+            text-align: center;
+
+            border-radius: 10px;
+        }
+
+
+        .card h2 {
+
+            margin-bottom: 8px;
+        }
+
+
+        /* ================= TOKEN STATUS ================= */
+
+        .token {
+
+            background: #222;
+
+            color: #00ff88;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            margin-bottom: 15px;
+
+            font-size: 14px;
+        }
+
+
+        .token-title {
+
+            color: white;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+        }
+
+
+        .refresh {
+
+            background: #27ae60;
+
+            margin-bottom: 10px;
+        }
+
+
+        .api {
+
+            background: #3498db;
+
+            margin-bottom: 10px;
+        }
+
+
+        #result {
+
+            display: none;
+
+            background: #f1f1f1;
+
+            padding: 15px;
+
+            margin-top: 15px;
+
+            border-radius: 8px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 750px) {
+
+            #dashboard {
+
+                width: 95%;
+            }
+
+            .cards {
+
+                grid-template-columns: 1fr;
+            }
+
+            .top {
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            .logout {
+
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         LOGIN PAGE
+    ================================================== -->
+
+    <div
+        class="container"
+        id="loginPage"
+    >
+
+        <div class="icon">
+            🔐
+        </div>
+
+
+        <h1>
+            Secure Login
+        </h1>
+
+
+        <p class="subtitle">
+            JWT Authentication System
+        </p>
+
+
+        <label>
+            Username
+        </label>
+
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter username"
+        >
+
+
+        <label>
+            Password
+        </label>
+
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+        >
+
+
+        <button onclick="login()">
+
+            Login
+
+        </button>
+
+
+        <div
+            class="message"
+            id="loginMessage"
+        ></div>
+
+    </div>
+
+
+    <!-- ==================================================
+         DASHBOARD
+    ================================================== -->
+
+    <div id="dashboard">
+
+
+        <div class="top">
+
+            <h1>
+                Dashboard
+            </h1>
+
+
+            <button
+                class="logout"
+                onclick="logout()"
+            >
+
+                Logout
+
+            </button>
+
+        </div>
+
+
+        <!-- Welcome -->
+
+        <div class="welcome">
+
+            <h2>
+
+                Welcome,
+                <span id="userDisplay"></span>
+                👋
+
+            </h2>
+
+
+            <p>
+
+                You are successfully authenticated
+                using JWT.
+
+            </p>
+
+        </div>
+
+
+        <!-- Feature Cards -->
+
+        <div class="cards">
+
+
+            <div class="card">
+
+                <h2>
+                    🔐
+                </h2>
+
+                <p>
+                    JWT Login
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>
+                    🛡️
+                </h2>
+
+                <p>
+                    Protected API
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>
+                    🔄
+                </h2>
+
+                <p>
+                    Token Refresh
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- Access Token Status -->
+
+        <div class="token">
+
+            <div class="token-title">
+
+                Access Token
+
+            </div>
+
+            <span>
+
+                🔒 Stored securely in HttpOnly Cookie
+
+            </span>
+
+        </div>
+
+
+        <!-- Refresh Token Status -->
+
+        <div class="token">
+
+            <div class="token-title">
+
+                Refresh Token
+
+            </div>
+
+            <span>
+
+                🔒 Stored securely in HttpOnly Cookie
+
+            </span>
+
+        </div>
+
+
+        <!-- Refresh -->
+
+        <button
+            class="refresh"
+            onclick="refreshToken()"
+        >
+
+            🔄 Refresh Access Token
+
+        </button>
+
+
+        <!-- Protected API -->
+
+        <button
+            class="api"
+            onclick="protectedAPI()"
+        >
+
+            🛡️ Access Protected API
+
+        </button>
+
+
+        <!-- Result -->
+
+        <div id="result"></div>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script>
+
+
+        // ==================================================
+        // LOGIN
+        // ==================================================
+
+        async function login() {
+
+
+            const username =
+                document.getElementById(
+                    "username"
+                ).value.trim();
+
+
+            const password =
+                document.getElementById(
+                    "password"
+                ).value;
+
+
+            const message =
+                document.getElementById(
+                    "loginMessage"
+                );
+
+
+            // Empty field check
+
+            if (
+                username === "" ||
+                password === ""
+            ) {
+
+                message.innerText =
+                    "Please enter username and password";
+
+                message.className =
+                    "message error";
+
+                return;
+            }
+
+
+            try {
+
+
+                // Send login request to Flask
+
+                const response =
+                    await fetch(
+                        "/login",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            },
+
+                            credentials: "include",
+
+                            body: JSON.stringify({
+
+                                username:
+                                    username,
+
+                                password:
+                                    password
+
+                            })
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                // Login successful
+
+                if (response.ok) {
+
+
+                    message.innerText =
+                        data.message;
+
+                    message.className =
+                        "message success";
+
+
+                    // Hide login page
+
+                    document.getElementById(
+                        "loginPage"
+                    ).style.display = "none";
+
+
+                    // Show dashboard
+
+                    document.getElementById(
+                        "dashboard"
+                    ).style.display = "block";
+
+
+                    // Display username
+
+                    document.getElementById(
+                        "userDisplay"
+                    ).innerText =
+                        data.username;
+
+
+                }
+
+                else {
+
+
+                    message.innerText =
+                        data.message;
+
+                    message.className =
+                        "message error";
+
+                }
+
+
+            }
+
+            catch (error) {
+
+
+                message.innerText =
+                    "Server connection error";
+
+                message.className =
+                    "message error";
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        // ==================================================
+        // PROTECTED API
+        // ==================================================
+
+        async function protectedAPI() {
+
+
+            const result =
+                document.getElementById(
+                    "result"
+                );
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        "/protected",
+                        {
+
+                            method: "GET",
+
+                            credentials:
+                                "include"
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                result.style.display =
+                    "block";
+
+
+                if (response.ok) {
+
+
+                    result.innerHTML =
+
+                        "<b>✅ Access Granted</b>" +
+
+                        "<br><br>" +
+
+                        data.message +
+
+                        "<br>" +
+
+                        "Username: " +
+
+                        data.username;
+
+
+                }
+
+                else {
+
+
+                    result.innerHTML =
+
+                        "<b>❌ Access Denied</b>" +
+
+                        "<br><br>" +
+
+                        "JWT token is invalid or expired.";
+
+                }
+
+
+            }
+
+            catch (error) {
+
+
+                result.style.display =
+                    "block";
+
+
+                result.innerHTML =
+
+                    "<b>❌ Server Error</b>";
+
+            }
+
+        }
+
+
+        // ==================================================
+        // REFRESH TOKEN
+        // ==================================================
+
+        async function refreshToken() {
+
+
+            const result =
+                document.getElementById(
+                    "result"
+                );
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        "/refresh",
+                        {
+
+                            method: "POST",
+
+                            credentials:
+                                "include"
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                result.style.display =
+                    "block";
+
+
+                if (response.ok) {
+
+
+                    result.innerHTML =
+
+                        "<b>✅ Token Refreshed</b>" +
+
+                        "<br><br>" +
+
+                        data.message;
+
+
+                }
+
+                else {
+
+
+                    result.innerHTML =
+
+                        "<b>❌ Refresh Failed</b>" +
+
+                        "<br><br>" +
+
+                        "Please login again.";
+
+                }
+
+
+            }
+
+            catch (error) {
+
+
+                result.style.display =
+                    "block";
+
+
+                result.innerHTML =
+
+                    "<b>❌ Server Error</b>";
+
+            }
+
+        }
+
+
+        // ==================================================
+        // LOGOUT
+        // ==================================================
+
+        async function logout() {
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        "/logout",
+                        {
+
+                            method: "POST",
+
+                            credentials:
+                                "include"
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                // Hide dashboard
+
+                document.getElementById(
+                    "dashboard"
+                ).style.display =
+                    "none";
+
+
+                // Show login page
+
+                document.getElementById(
+                    "loginPage"
+                ).style.display =
+                    "block";
+
+
+                // Clear inputs
+
+                document.getElementById(
+                    "username"
+                ).value = "";
+
+
+                document.getElementById(
+                    "password"
+                ).value = "";
+
+
+                document.getElementById(
+                    "loginMessage"
+                ).innerText =
+                    data.message;
+
+
+                document.getElementById(
+                    "loginMessage"
+                ).className =
+                    "message success";
+
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+            }
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
